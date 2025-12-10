@@ -1,0 +1,945 @@
+/* ================================
+   RESET + GLOBAL
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #fff4f7;
+    color: #000;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+img {
+    border-radius: 14px;
+    transition: 0.35s;
+    object-fit: cover;
+}
+img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.13);
+}
+
+/* =============================
+      🔥 NAVBAR NEW DESIGN
+============================= */
+
+nav.navbar {
+    width: 100%;
+    background: #000;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+/* اللوجو */
+nav .logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff74b1;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+nav .logo:hover {
+    color: #fff;
+}
+
+/* اللينكات */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+/* مربع يظهر لما تدوس أو تعمّل Hover */
+nav ul li a:hover,
+nav ul li a.active {
+    background: #ff69b4;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* تأثير بشري */
+nav ul li a:active {
+    transform: scale(0.95);
+}
+
+/* =============================
+        🔥 SLIDER FULL FIX
+============================= */
+
+.main-slider {
+    width: 100%;
+    height: 75vh; /* ارتفاع مناسب */
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 20px 20px;
+}
+
+/* الكونتينر */
+.slider-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* كل سلايد */
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    padding: 0 8%;
+}
+
+/* السلايد اللي ظاهر */
+.slide.active {
+    opacity: 1;
+}
+
+/* المحتوى */
+.slide-content {
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.55);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1s ease forwards;
+}
+
+.slide-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #222;
+    font-weight: 700;
+}
+
+.slide-content p {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.slide-btn {
+    padding: 12px 25px;
+    background: #ff74b1;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.slide-btn:hover {
+    background: #ff4a99;
+    transform: scale(1.05);
+}
+
+/* 🔥 أسهم السلايدر */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 15px;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.slider-arrow.left { left: 15px; }
+.slider-arrow.right { right: 15px; }
+
+.slider-arrow:hover {
+    background: rgba(255,105,180,0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* 🔥 الدواير */
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.slider-dots .dot {
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    border: 2px solid #ff69b4;
+    border-radius: 50%;
+    margin: 0 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider-dots .dot.active,
+.slider-dots .dot:hover {
+    background: #ff69b4;
+}
+
+/* أنيميشن بشري */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 موبايل */
+@media (max-width: 768px) {
+    .main-slider {
+        height: 60vh;
+    }
+
+    .slide-content {
+        max-width: 90%;
+        padding: 20px;
+    }
+
+    .slide-content h2 {
+        font-size: 26px;
+    }
+
+    .slide-content p {
+        font-size: 16px;
+    }
+
+    .slider-arrow {
+        font-size: 30px;
+        padding: 6px 10px;
+    }
+}
+
+
+/* ================================
+   CARDS — FIXED IMAGE SIZE
+=================================== */
+
+.cards-container {
+    width: 90%;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* FIX IMAGES INSIDE CARDS */
+.card-images {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+.card-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 12px 0;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.card .price {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.stars {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.buy-now {
+    margin-top: 10px;
+    background: #ff5e92;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.buy-now:hover {
+    background: #ff3c7b;
+}
+
+/* ================================
+   FOOTER
+=================================== */
+
+.footer {
+    background: #fff;
+    padding: 35px 20px;
+    border-top: 2px solid rgba(0,0,0,0.08);
+    text-align: center;
+    font-size: 18px;
+}
+
+/* =============================
+   🔵 FROM "ABOUT" TO FOOTER
+=============================*/
+
+/* ===== قسم من نحن ===== */
+.about-section {
+    width: 100%;
+    padding: 80px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 70px;
+}
+
+/* ===== النص ===== */
+.about-text h2 {
+    font-size: 42px;        /* كبرنا العنوان */
+    color: #000;
+    font-weight: 800;       /* ضخم */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.about-text p {
+    font-size: 22px;        /* أكبر من قبل */
+    font-weight: 600;       /* ضخم */
+    line-height: 1.9;
+    color: #333;
+}
+
+/* ===== الصورة ===== */
+.about-img img {
+    width: 100%;
+    max-width: 500px;   /* حجم طبيعي للصورة */
+    height: auto;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    transition: 0.35s ease;
+}
+
+/* هوفر */
+.about-img img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== العناوين الرئيسية للأقسام ===== */
+.section-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ff1493; /* لون وردي جذاب */
+    text-align: center; /* كل العناوين في النص */
+    margin: 0 auto 40px; /* مسافة أسفل العنوان */
+    width: 100%; /* العرض كامل عشان text-align: center يشتغل */
+    position: relative;
+    line-height: 1.2;
+}
+
+
+
+
+
+
+/* تأثير عند المرور بالماوس */
+.section-title:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* إضافة خط أسفل العنوان */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 4px;
+    margin: 10px auto 0;
+    background: #ff69b4; /* لون الخط */
+    border-radius: 2px;
+}
+
+
+/* ===== كروت التخفيضات والعروض ===== */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* الكارت */
+.card {
+    background: #fff;
+    width: 320px;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.18);
+}
+
+/* صورة الكارت */
+.card .card-images img {
+    width: 100%;
+    height: 270px;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: 0.3s ease;
+}
+
+.card:hover img {
+    filter: brightness(1.15);
+}
+
+/* العنوان */
+.card h3 {
+    margin: 15px 0 5px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* السعر */
+.card .price {
+    color: #d63384;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* النجوم */
+.stars {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #ffb700;
+}
+
+/* زرار الشراء */
+.buy-now {
+    background: #ff69b4;
+    color: #fff;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.buy-now:hover {
+    background: #ff3e9e;
+}
+
+/* ===== قسم آراء العملاء ===== */
+.reviews-section {
+    padding: 80px 5%;
+}
+
+.reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.review-card {
+    background: #fff;
+    width: 320px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    transition: 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.review-card img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* Buy Now popup */
+.buy-popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #ff69b4;
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  z-index: 10000;
+  animation: popup-show 0.4s ease forwards;
+}
+
+@keyframes popup-show {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================
+   🔹 أسهم الكروت
+===================== */
+.card-images {
+    position: relative; /* مهم جدًا لظهور الأسهم فوق الصور */
+}
+
+.card-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10; /* للتأكد انها فوق الصور */
+}
+
+.card-arrow.left { left: 10px; }
+.card-arrow.right { right: 10px; }
+
+.card-arrow:hover {
+    background: rgba(255,105,180,0.7); /* تأثير هيفر لطيف */
+}
+
+
+
+/* ===== الفوتر ===== */
+.footer {
+    background: #000;
+    color: #fff;
+    padding: 60px 5%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-content h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.footer-content p {
+    font-size: 18px;
+}
+
+.footer-socials a {
+    color: #ff79c6;
+    display: block;
+    margin-bottom: 10px;
+    transition: 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #fff;
+}
+
+/* 🔥 تخلي شكل المشروع بشري مش AI */
+body, p, h1, h2, h3, button {
+    letter-spacing: 0.3px; /* لمسة بشرية */
+}
+img {
+    image-rendering: auto;
+}
+
+
+/* ===== قسم من نحن ===== */
+.about-section {
+    width: 100%;
+    padding: 120px 5% 80px; /* فوق 120px عشان الناف بار */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.about-text h2 {
+    font-size: 40px;
+    color: #000;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 80px; /* طول الخط تحت العنوان */
+    height: 4px;
+    background: #ff69b4;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+.about-text p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.about-img {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.about-img img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-img img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* =============================
+       🔵 CONTACT SECTION
+============================= */
+.contact-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 20px 80px; /* فراغ فوق وأسفل */
+    text-align: center;
+}
+
+.contact-section .section-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    color: #000;
+}
+
+/* خط صغير تحت العنوان */
+.contact-section .section-title::after {
+    content: '';
+    display: block;
+    height: 4px;
+    width: 60%;
+    margin: 10px auto 0;
+    background-color: #ff69b4;
+    border-radius: 2px;
+}
+
+/* حاوية الفورم والمعلومات */
+.contact-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* الفورم */
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 2px solid #ff69b4;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* زرار إرسال الرسالة */
+.contact-form button,
+.submit-btn {
+    margin-top: 20px;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover,
+.submit-btn:hover {
+    background-color: #ff85c1;
+    transform: translateY(-2px);
+}
+
+/* صندوق المعلومات الجانبي */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: rgba(255,255,255,0.9);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.contact-info h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.contact-info p {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.contact-info i {
+    color: #ff69b4;
+    margin-right: 10px;
+}
+
+/* =============================
+       🔵 FOOTER
+============================= */
+.footer {
+    width: 100%;
+    background-color: #000; /* لون الفوتر أسود */
+    color: #fff;
+    padding: 40px 20px;
+    text-align: right;
+    direction: rtl;
+    margin-top: 60px; /* فراغ بين آخر شيء في الصفحة والفوتر */
+}
+
+/* =============================
+       🔵 BODY & MAIN
+============================= */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* يملأ المساحة المتبقية */
+}
+
+/* =============================
+       🔵 BUY BUTTON POPUP
+============================= */
+
+.buy-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 99999; /* فوق كل العناصر */
+    opacity: 0;
+    transition: 0.5s ease, top 0.5s ease;
+}
+
+
+.buy-popup {
+  will-change: transform, opacity;
+}
+
+
+/* ================================
+       🔹 Responsive Grid
+================================= */
+
+/* الحاوية العامة للكروت */
+.cards-container {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(3, 1fr); /* 3 كروت في الصف على الشاشات الكبيرة */
+    justify-items: center;
+}
+
+/* كل كارت */
+.card {
+    width: 100%;
+    max-width: 300px; /* حجم ثابت للكروت */
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* الصور */
+.card-images img {
+    width: 100%;
+    height: 250px; /* حجم ثابت للصورة */
+    object-fit: cover; /* يحافظ على شكل الصورة */
+    border-bottom: 1px solid #ddd;
+    transition: transform 0.3s ease;
+}
+
+.card-images img:hover {
+    transform: scale(1.03);
+}
+
+/* أسماء المنتجات والأسعار */
+.card h3 {
+    font-size: 22px;
+    margin: 15px 0 5px;
+    color: #000;
+}
+
+.card .price {
+    font-size: 18px;
+    color: #ff69b4;
+    margin-bottom: 10px;
+}
+
+/* النجوم */
+.card .stars {
+    color: #ffb400;
+    margin-bottom: 15px;
+}
+
+/* الأزرار */
+.card .buy-now {
+    padding: 12px 25px;
+    font-size: 16px;
+    background-color: #ff69b4;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.card .buy-now:hover {
+    background-color: #ff85c1;
+}
+
+/* ===============================
+       🔹 Media Queries
+================================= */
+
+/* شاشات متوسطة - tablets */
+@media screen and (max-width: 992px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* شاشات صغيرة - موبايلات */
+@media screen and (max-width: 600px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card-images img {
+        height: 220px; /* يقل شوي للصغير */
+    }
+}

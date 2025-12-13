@@ -943,3 +943,37 @@ main {
         height: 220px; /* يقل شوي للصغير */
     }
 }
+
+
+/* =========================
+   NAVBAR RESPONSIVE
+=========================== */
+
+/* شاشات صغيرة - موبايل */
+@media screen and (max-width: 768px) {
+    nav.navbar {
+        flex-direction: column; /* العمود عشان اللوجو فوق الروابط */
+        align-items: center;
+        padding: 15px 5%;
+    }
+
+    nav .logo {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        flex-direction: row;        /* خلي الروابط جنب بعض */
+        flex-wrap: wrap;            /* لو كتيرة تنزل السطر التاني */
+        justify-content: center;    /* في النص */
+        gap: 15px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li a {
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+}
